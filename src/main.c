@@ -8,7 +8,7 @@ char *ifile, *ofile;
 unsigned filter_age_max;
 FILE *istream, *ostream;
 
-//#define USAGE                                                                 \
+// #define USAGE
 
 const char USAGE[] =
     R"(Filters CSV rows, keeping only those with provided maximum age
@@ -55,9 +55,6 @@ void filter_stream(FILE *istream, FILE *ostream) {
 
     // Age processing
     unsigned age;
-    if (sscanf(age_str, "%u", &age) != 1) {
-      fprintf(stderr, "error invalid age at line No. %u\n", line_no);
-    }
 
     auto recognized_count = sscanf(age_str, "%d", &age);
     if (recognized_count == 1) {
@@ -67,7 +64,7 @@ void filter_stream(FILE *istream, FILE *ostream) {
       }
     } else {
       // Error message
-      fprintf(stderr, "Error: Age invalid\n");
+      fprintf(stderr, "error invalid age at line No. %u\n", line_no);
       continue;
     }
   }
@@ -85,6 +82,9 @@ int main(int argc, char *argv[]) {
     // max-age
     if (!sscanf(argv[1], "%d", &filter_age_max)) {
       puts("First argument is not an age.");
+      exit(EXIT_FAILURE);
+    } else if (argc == 2) {
+      puts("Error only max age provided");
       exit(EXIT_FAILURE);
     }
     break;
@@ -122,4 +122,5 @@ int main(int argc, char *argv[]) {
   }
 
   filter_stream(istream, ostream);
+  return 0;
 }
